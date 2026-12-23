@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.icu.text.DateFormat
 import android.icu.text.DisplayContext
+import android.icu.text.SimpleDateFormat
 import android.os.SystemClock
 import android.text.format.DateFormat.is24HourFormat
 import android.util.AttributeSet
@@ -123,22 +124,22 @@ class IcuDateTextView @JvmOverloads constructor(
         if (dateTimeOptions.showTime) {
             format = context.getString(
                 when {
-                    dateTimeOptions.timeFormat is SmartspaceTimeFormat.TwelveHourFormat -> R.string.smartspace_icu_date_pattern_gregorian_time_12h
-                    dateTimeOptions.timeFormat is SmartspaceTimeFormat.TwentyFourHourFormat -> R.string.smartspace_icu_date_pattern_gregorian_time
-                    is24HourFormat(context) -> R.string.smartspace_icu_date_pattern_gregorian_time
-                    else -> R.string.smartspace_icu_date_pattern_gregorian_time_12h
+                    dateTimeOptions.timeFormat is SmartspaceTimeFormat.TwelveHourFormat -> R.string.smartspace_icu_date_pattern_persian_time_12h
+                    dateTimeOptions.timeFormat is SmartspaceTimeFormat.TwentyFourHourFormat -> R.string.smartspace_icu_date_pattern_persian_time
+                    is24HourFormat(context) -> R.string.smartspace_icu_date_pattern_persian_time
+                    else -> R.string.smartspace_icu_date_pattern_persian_time_12h
                 },
             )
-            if (dateTimeOptions.showDate) format = context.getString(R.string.smartspace_icu_date_pattern_gregorian_date) + format
+            if (dateTimeOptions.showDate) format = context.getString(R.string.smartspace_icu_date_pattern_persian_date) + format
         } else {
-            format = context.getString(R.string.smartspace_icu_date_pattern_gregorian_wday_month_day_no_year)
+            format = context.getString(R.string.smartspace_icu_date_pattern_persian_wday_month_day_no_year)
         }
         val persianLocale = Locale.Builder()
             .setLanguage("fa") // Mimic old Solar Hijri behaviour using Farsi script
             .setExtension('u', "ca-persian")
             .build()
 
-        val formatter = DateFormat.getInstanceForSkeleton(format, persianLocale)
+        val formatter = SimpleDateFormat(format, persianLocale)
         return { formatter.format(it) }
     }
 
